@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中国AI全产业链全景图</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0ea5e9',
+                        secondary: '#3b82f6',
+                        dark: '#0f172a',
+                        card: 'rgba(15, 23, 42, 0.7)',
+                    },
+                    fontFamily: {
+                        tech: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .glass {
+                background: rgba(255, 255, 255, 0.05);
+                backdrop-filter: blur(10px);
+                border: 1px solid rgba(255, 255, 255, 0.1);
+            }
+            .glow {
+                box-shadow: 0 0 15px rgba(14, 165, 233, 0.5);
+            }
+            .text-glow {
+                text-shadow: 0 0 10px rgba(14, 165, 233, 0.7);
+            }
+            .scroll-smooth {
+                scroll-behavior: smooth;
+            }
+        }
+    </style>
+    <style>
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            font-family: 'Inter', system-ui, sans-serif;
+        }
+        .nav-block {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .nav-block:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(14, 165, 233, 0.3);
+        }
+        .nav-block.active {
+            border-bottom: 3px solid #0ea5e9;
+        }
+        .section-card {
+            transition: all 0.4s ease;
+        }
+        .section-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(14, 165, 233, 0.2);
+        }
+        /* 粒子背景动画 */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: rgba(14, 165, 233, 0.6);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body class="text-white scroll-smooth">
+    <!-- 粒子背景 -->
+    <div class="particles" id="particles"></div>
+
+    <!-- 顶部导航栏（对应你的7个区块） -->
+    <header class="sticky top-0 z-50 glass" style="background-image: url('ai.png'); background-size: 100% 100%; background-position: center; background-repeat: no-repeat; background-color: rgba(15,23,42,0.7); background-blend-mode: darken;">
+        <div class="container mx-auto px-4 py-3">
+            <h1 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-center mb-4 text-glow">中国AI全产业链全景图</h1>
+            <div class="grid grid-cols-7 gap-1 md:gap-2">
+                <div class="nav-block active glass rounded-lg p-2 md:p-3 text-center" data-target="section0">
+                    <div class="text-[clamp(0.7rem,1.5vw,1rem)] font-semibold">0层</div>
+                    <div class="text-[clamp(0.6rem,1.2vw,0.9rem)] text-primary">能源矿产原料</div>
+                </div>
+                <div class="nav-block glass rounded-lg p-2 md:p-3 text-center" data-target="section1">
+                    <div class="text-[clamp(0.7rem,1.5vw,1rem)] font-semibold">1层</div>
+                    <div class="text-[clamp(0.6rem,1.2vw,0.9rem)] text-primary">半导体材料与设备</div>
+                </div>
+                <div class="nav-block glass rounded-lg p-2 md:p-3 text-center" data-target="section2">
+                    <div class="text-[clamp(0.7rem,1.5vw,1rem)] font-semibold">2层</div>
+                    <div class="text-[clamp(0.6rem,1.2vw,0.9rem)] text-primary">AI芯片与算力硬件</div>
+                </div>
+                <div class="nav-block glass rounded-lg p-2 md:p-3 text-center" data-target="section3">
+                    <div class="text-[clamp(0.7rem,1.5vw,1rem)] font-semibold">3层</div>
+                    <div class="text-[clamp(0.6rem,1.2vw,0.9rem)] text-primary">核心技术与大模型</div>
+                </div>
+                <div class="nav-block glass rounded-lg p-2 md:p-3 text-center" data-target="section4">
+                    <div class="text-[clamp(0.7rem,1.5vw,1rem)] font-semibold">4层</div>
+                    <div class="text-[clamp(0.6rem,1.2vw,0.9rem)] text-primary">智能产品与终端</div>
+                </div>
+                <div class="nav-block glass rounded-lg p-2 md:p-3 text-center" data-target="section5">
+                    <div class="text-[clamp(0.7rem,1.5vw,1rem)] font-semibold">5层</div>
+                    <div class="text-[clamp(0.6rem,1.2vw,0.9rem)] text-primary">千行百业应用</div>
+                </div>
+                <div class="nav-block glass rounded-lg p-2 md:p-3 text-center" data-target="section6">
+                    <div class="text-[clamp(0.7rem,1.5vw,1rem)] font-semibold">6层</div>
+                    <div class="text-[clamp(0.6rem,1.2vw,0.9rem)] text-primary">产业支撑配套服务</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="container mx-auto px-4 py-8 relative z-10">
+        <!-- 0层：能源矿产原料 -->
+        <section id="section0" class="mb-16 scroll-mt-32">
+            <div class="section-card glass rounded-2xl p-6 md:p-8">
+                <div class="flex items-center mb-6">
+                    <div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center mr-4 glow">
+                        <i class="fa fa-bolt text-xl text-primary"></i>
+                    </div>
+                    <h2 class="text-[clamp(1.5rem,3vw,2rem)] font-bold text-glow">0层 · 能源矿产原料</h2>
+                </div>
+                <p class="text-gray-300 mb-6 text-lg">AI产业的最底层根基，是整个产业链的"血脉与粮食"，决定了产业的成本上限与供给安全。</p>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-dark/50 rounded-xl p-5">
+                        <h3 class="text-xl font-semibold mb-3 text-primary flex items-center">
+                            <i class="fa fa-plug mr-2"></i> 电力能源
+                        </h3>
+                        <ul class="space-y-2 text-gray-300">
+                            <li>• 发电端：水电、火电、光伏/风电、核电，为算力与冶炼提供基础能源</li>
+                            <li>• 输电端：特高压、智能电网、专用配电系统，保障稳定供电</li>
+                            <li>• 调度端：算力负荷调度、储能系统、虚拟电厂，实现能源高效利用</li>
+                            <li>• 代表企业：国家电网、南方电网、华能集团、特变电工</li>
+                        </ul>
+                    </div>
+                    <div class="bg-dark/50 rounded-xl p-5">
+                        <h3 class="text-xl font-semibold mb-3 text-primary flex items-center">
+                            <i class="fa fa-diamond mr-2"></i> 硅基矿产与提纯
+                        </h3>
+                        <ul class="space-y-2 text-gray-300">
+                            <li>• 石英砂开采：高纯石英矿，芯片制造的物理起点</li>
+                            <li>• 工业硅冶炼：石英砂高温还原，是硅材料的基础</li>
+                            <li>• 多晶硅提纯：9N-11N电子级提纯，用于半导体级硅片</li>
+                            <li>• 单晶硅拉制：直拉法/区熔法制备半导体级单晶硅棒</li>
+                            <li>• 代表企业：合盛硅业、石英股份、沪硅产业、TCL中环</li>
+                        </ul>
+                    </div>
+                    <div class="bg-dark/50 rounded-xl p-5 md:col-span-2">
+                        <h3 class="text-xl font-semibold mb-3 text-primary flex items-center">
+                            <i class="fa fa-flask mr-2"></i> 关键金属与特种材料
+                        </h3>
+                        <ul class="space-y-2 text-gray-300">
+                            <li>• 稀土/稀有金属：镓、锗、铟、砷等，用于化合物半导体、靶材等核心耗材</li>
+                            <li>• 电子化工材料：高纯试剂、光刻胶原料、特种气体，是芯片制造的必需配套</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 1层：半导体材料与设备 -->
+        <section id="section1" class="mb-16 scroll-mt-32">
+            <div class="section-card glass rounded-2xl p-6 md:p-8">
+                <div class="flex items-center mb-6">
+                    <div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center mr-4 glow">
+                        <i class="fa fa-microchip text-xl text-primary"></i>
+                    </div>
+                    <h2 class="text-[clamp(1.5rem,3vw,2rem)] font-bold text-glow">1层 · 半导体材料与设备</h2>
+                </div>
+                <p class="text-gray-300 mb-6 text-lg">AI芯片制造的核心支撑，是中国AI产业自主可控的关键瓶颈领域。</p>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-dark/50 rounded-xl p-5">
+                        <h3 class="text-xl font-semibold mb-3 text-primary flex items-center">
+                            <i class="fa fa-cubes mr-2"></i> 半导体材料
+                        </h3>
+                        <ul class="space-y-2 text-gray-300">
+                            <li>• 核心品类：12/8英寸硅片、光刻胶、电子特气、靶材、光掩膜、CMP抛光液</li>
+                            <li>• 作用：芯片制造的每一道工序都离不开专用材料，直接决定芯片良率与性能</li>
+                            <li>• 代表企业：沪硅产业、江丰电子、华特气体、南大光电</li>
+                        </ul>
+                    </div>
+                    <div class="bg-dark/50 rounded-xl p-5">
+                        <h3 class="text-xl font-semibold mb-3 text-primary flex items-center">
+                            <i class="fa fa-industry mr-2"></i> 半导体设备
+                        </h3>
+                        <ul class="space-y-2 text-gray-300">
+                            <li>• 核心品类：刻蚀机、薄膜沉积设备、清洗设备、涂胶显影设备、检测设备</li>
+                            <li>• 作用：芯片制造的"机床"，是实现先进制程的核心载体</li>
+                            <li>• 代表企业：北方华创、中微公司、拓荆科技、华海清科</li>
+                        </ul>
+                    </div>
+                    <div class="bg-dark/50 rounded-xl p-5 md:col-span-2">
+                        <h3 class="text-xl font-semibold mb-3 text-primary flex items-center">
+                            <i class="fa fa-code mr-2"></i> EDA与IP
+                        </h3>
+                        <ul class="space-y-2 text-gray-300">
+                            <li>• EDA工具：芯片设计的必备软件，是芯片创新的"图纸工具"</li>
+                            <li>• IP核：预先设计的功能模块，大幅降低芯片设计门槛</li>
+                            <li>• 代表企业：华大九天、芯原股份</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2层：AI芯片与算力硬件 -->
+        <section id="section2" class="mb-16 scroll-mt-32">
+            <div class="section-card glass rounded-2xl p-6 md:p-8">
+                <div class="flex items-center mb-6">
+                    <div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center mr-4 glow">
+                        <i class="fa fa-server text-xl text-primary"></i>
+                    </div>
+                    <h2 class="text-[clamp(1.5rem,3vw,2rem)] font-bold text-glow">2层 · AI芯片与算力硬件</h2>
+                </div>
+                <p class="text-gray-300 mb-6 text-lg">AI产业的算力底座，是大模型训练与推理的核心硬件支撑。</p>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-dark/50 rounded-xl p-5">
+                        <h3 class="text-xl font-semibold mb-3 text-primary flex items-center">
+                            <i class="fa fa-microchip mr-2"></i> AI芯片
+                        </h3>
+                        <ul class="space-y-2 text-gray-300">
+                            <li>• 通用GPU：大模型训练主力，国产替代核心赛道</li>
+                            <li>• 专用ASIC：大模型推理与训练的定制化芯片，能效比更高</li>
+                            <li>• FPGA/NPU：边缘端与端侧AI场景的核心芯片</li>
+                            <li>• 代表企业：华为昇腾、寒武纪、沐曦科技、百度昆仑芯</li>
+                        </ul>
+                    </div>
+                    <div class="bg-dark/50 rounded-xl p-5">
+                        <h3 class="text-xl font-semibold mb-3 text-primary flex items-center">
+                            <i class="fa fa-database mr-2"></i> 算力基础设施
+                        </h3>
+                        <ul class="space-y-2 text-gray-300">
+                            <li>• AI服务器：算力芯片的载体，是智算中心的核心单元</li>
+                            <li>• 智算中心/IDC：大规模算力集群，为大模型训练提供算力支撑</li>
+                            <li>• 高速互联：800G/1.6T光模块、CPO技术，实现算力集群高速通信</li>
+                            <li>• 代表企业：浪潮信息、新华三、中际旭创、万国数据</li>
+                        </ul>
+                    </div>
+                    <div class="bg-dark/50 rounded-xl p-5 md:col-span-2">
+                        <h3 class="text-xl font-semibold mb-3 text-primary flex items-center">
+                            <i class="fa fa-cogs mr-2"></i> 大数据与基础软件
+                        </h3>
+                        <ul class="space-y-2 text-gray-300">
+                            <li>• 数据产业：数据采集、标注、治理、交易，是AI的"燃料"</li>
+                            <li>• 基础软件：AI开发框架、向量数据库、服务器操作系统，是AI开发的工具链</li>
+                            <li>• 代表企业：百度飞桨、华为MindSpore、Milvus、统信软件</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3层：核心技术与大模型 -->
+        <section id="section3" class="mb-16 scroll-mt-32">
+            <div class="section-card glass rounded-2xl p-6 md:p-8">
+                <div class="flex items-center mb-6">
+                    <div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center mr-4 glow">
+                        <i class="fa fa-brain text-xl text-primary"></i>
+                    </div>
+                    <h2 class="text-[clamp(1.5rem,3vw,2rem)] font-bold text-glow">3层 · 核心技术与大模型</h2>
+                </div>
+                <p class="text-gray-300 mb-6 text-lg">AI产业的技术核心，是将算力转化为智能能力的关键环节。</p>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-dark/50 rounded-xl p-5">
+                        <h3 class="text-xl font-semibold mb-3 text-primary flex items-center">
+                            <i class="fa fa-cogs mr-2"></i> 大模型与生成式AI
+                        </h3>
+                        <ul class="space-y-2 text-gray-300">
+                            <li>• 通用大模型：文心一言、通义千问、星火认知等，是通用智能的基础</li>
+                            <li>• 多模态大模型：图文音视频全模态理解与生成，拓展AI能力边界</li>
+                            <li>• 行业专用模型：针对医疗、金融、工业等垂直场景的定制化模型</li>
+                            <li>• 代表企业：百度、阿里、科大讯飞、华为</li>
+                        </ul>
+                    </div>
+                    <div class="bg-dark/50 rounded-xl p-5">
+                        <h3 class="text-xl font-semibold mb-3 text-primary flex items-center">
+                            <i class="fa fa-eye mr-2"></i> 核心感知技术
+                        </h3>
+                        <ul class="space-y-2 text-gray-300">
+                            <li>• 计算机视觉：图像识别、目标检测、3D视觉，是AI的"眼睛"</li>
+                            <li>• 智能语音与NLP：语音识别、合成、自然语言理解，是AI的"耳朵与嘴巴"</li>
+                            <li>• 生物识别：人脸、指纹、声纹识别，是身份认证的核心技术</li>
+                            <li>• 代表企业：商汤科技、旷视科技、科大讯飞、百度</li>
+                        </ul>
+                    </div>
+                    <div class="bg-dark/50 rounded-xl p-5 md:col-span-2">
+                        <h3 class="text-xl font-semibold mb-3 text-primary flex items-center">
+                            <i class="fa fa-rocket mr-2"></i> 前沿技术与安全
+                        </h3>
+                        <ul class="space-y-2 text-gray-300">
+                            <li>• 前沿方向：具身智能、强化学习、类脑计算，是AI下一代发展方向</li>
+                            <li>• AI安全：模型攻防、数据隐私、联邦学习，保障AI产业健康发展</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4层：智能产品与终端 -->
+        <section id="section4" class="mb-16 scroll-mt-32">
+            <div class="section-card glass rounded-2xl p-6 md:p-8">
+                <div class="flex items-center mb-6">
+                    <div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center mr-4 glow">
+                        <i class="fa fa-robot text-xl text-primary"></i>
+                    </div>
+                    <h2 class="text-[clamp(1.5rem,3vw,2rem)] font-bold text-glow">4层 · 智能产品与终端</h2>
+                </div>
+                <p class="text-gray-300 mb-6 text-lg">AI技术的实体化载体，是连接技术与应用场景的桥梁。</p>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-dark/50 rounded-xl p-5">
+                        <h3 class="text-xl font-semibold mb-3 text-primary flex items-center">
+                            <i class="fa fa-mobile mr-2"></i> 智能终端与机器人
+                        </h3>
+                        <ul class="space-y-2 text-gray-300">
+                            <li>• 消费终端：AI手机、AI耳机、智能家居设备，是C端用户的直接入口</li>
+                            <li>• 机器人：工业机器人、服务机器人、医疗机器人，是AI物理世界的延伸</li>
+                            <li>• 代表企业：科沃斯、石头科技、新松机器人、汇川技术</li>
+                        </ul>
+                    </div>
+                    <div class="bg-dark/50 rounded-xl p-5">
+                        <h3 class="text-xl font-semibold mb-3 text-primary flex items-center">
+                            <i class="fa fa-car mr-2"></i> 智能网联汽车
+                        </h3>
+                        <ul class="space-y-2 text-gray-300">
+                            <li>• 自动驾驶方案：从L2到L4级自动驾驶，是AI在交通领域的核心落地</li>
+                            <li>• 车载传感器：激光雷达、毫米波雷达、摄像头，是自动驾驶的感知硬件</li>
+                            <li>• 代表企业：百度Apollo、华为MDC、蔚来、小鹏汽车</li>
+                        </ul>
+                    </div>
+                    <div class="bg-dark/50 rounded-xl p-5 md:col-span-2">
+                        <h3 class="text-xl font-semibold mb-3 text-primary flex items-center">
+                            <i class="fa fa-user-circle mr-2"></i> 虚拟数字人与数字孪生
+                        </h3>
+                        <ul class="space-y-2 text-gray-300">
+                            <li>• 虚拟数字人：超写实驱动、智能交互，广泛应用于直播、客服、IP代言</li>
+                            <li>• 数字孪生：工业、城市、建筑的三维仿真，实现物理世界的数字化映射</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5层：千行百业应用 -->
+        <section id="section5" class="mb-16 scroll-mt-32">
+            <div class="section-card glass rounded-2xl p-6 md:p-8">
+                <div class="flex items-center mb-6">
+                    <div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center mr-4 glow">
+                        <i class="fa fa-globe text-xl text-primary"></i>
+                    </div>
+                    <h2 class="text-[clamp(1.5rem,3vw,2rem)] font-bold text-glow">5层 · 千行百业应用</h2>
+                </div>
+                <p class="text-gray-300 mb-6 text-lg">AI产业的价值变现核心，是AI与实体经济深度融合的最终场景。</p>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="bg-dark/50 rounded-xl p-5">
+                        <h3 class="text-xl font-semibold mb-3 text-primary flex items-center">
+                            <i class="fa fa-industry mr-2"></i> 实体产业
+                        </h3>
+                        <ul class="space-y-2 text-gray-300">
+                            <li>• 智能制造：智能工厂、工业质检、设备预测性维护</li>
+                            <li>• 智慧农业：精准种植、智慧养殖、农产品溯源</li>
+                            <li>• 智慧物流：智能仓储、无人配送、路径优化</li>
+                            <li>• 能源环保：智能电网、节能减排、碳排放监测</li>
+                        </ul>
+                    </div>
+                    <div class="bg-dark/50 rounded-xl p-5">
+                        <h3 class="text-xl font-semibold mb-3 text-primary flex items-center">
+                            <i class="fa fa-building mr-2"></i> 城市与民生
+                        </h3>
+                        <ul class="space-y-2 text-gray-300">
+                            <li>• 智慧城市：智慧交通、智慧安防、城市治理</li>
+                            <li>• 智慧医疗：AI影像诊断、药物研发、健康管理</li>
+                            <li>• 智慧教育：个性化学习、智能助教、教育内容生成</li>
+                            <li>• 智慧零售：智能营销、无人零售、供应链优化</li>
+                        </ul>
+                    </div>
+                    <div class="bg-dark/50 rounded-xl p-5">
+                        <h3 class="text-xl font-semibold mb-3 text-primary flex items-center">
+                            <i class="fa fa-briefcase mr-2"></i> 金融与商业
+                        </h3>
+                        <ul class="space-y-2 text-gray-300">
+                            <li>• 智能金融：智能风控、智能投顾、金融NLP</li>
+                            <li>• 媒体内容：AIGC内容创作、智能剪辑、直播助手</li>
+                            <li>• 公共安全：视频安防、应急指挥、边境防控</li>
+                            <li>• 交通出行：车路协同、自动驾驶网约车、智能调度</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6层：产业支撑配套服务 -->
+        <section id="section6" class="mb-16 scroll-mt-32">
+            <div class="section-card glass rounded-2xl p-6 md:p-8">
+                <div class="flex items-center mb-6">
+                    <div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center mr-4 glow">
+                        <i class="fa fa-cogs text-xl text-primary"></i>
+                    </div>
+                    <h2 class="text-[clamp(1.5rem,3vw,2rem)] font-bold text-glow">6层 · 产业支撑配套服务</h2>
+                </div>
+                <p class="text-gray-300 mb-6 text-lg">AI产业的生态保障，是全链条健康发展的基础支撑。</p>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-dark/50 rounded-xl p-5">
+                        <h3 class="text-xl font-semibold mb-3 text-primary flex items-center">
+                            <i class="fa fa-graduation-cap mr-2"></i> 人才与标准
+                        </h3>
+                        <ul class="space-y-2 text-gray-300">
+                            <li>• AI人才培养：高校专业建设、职业技能培训、校企合作</li>
+                            <li>• 行业标准：模型评测标准、安全规范、伦理体系建设</li>
+                            <li>• 产业联盟：产学研协同、行业交流、技术共享</li>
+                        </ul>
+                    </div>
+                    <div class="bg-dark/50 rounded-xl p-5">
+                        <h3 class="text-xl font-semibold mb-3 text-primary flex items-center">
+                            <i class="fa fa-balance-scale mr-2"></i> 合规与资本
+                        </h3>
+                        <ul class="space-y-2 text-gray-300">
+                            <li>• 合规服务：数据合规、算法合规、知识产权保护</li>
+                            <li>• 投融资：AI产业基金、风险投资、产业孵化</li>
+                            <li>• 法律咨询：行业监管、政策解读、风险防控</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="glass py-6 mt-10">
+        <div class="container mx-auto px-4 text-center text-gray-400">
+            <p>中国AI全产业链全景图 | 从能源矿产到千行百业的完整生态</p>
+        </div>
+    </footer>
+
+    <script>
+        // 生成粒子背景
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 50; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 15 + 's';
+            particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // 导航点击跳转与激活状态
+        const navBlocks = document.querySelectorAll('.nav-block');
+        navBlocks.forEach(block => {
+            block.addEventListener('click', () => {
+                // 移除所有激活状态
+                navBlocks.forEach(b => b.classList.remove('active'));
+                // 添加当前激活状态
+                block.classList.add('active');
+                // 滚动到对应区块
+                const targetId = block.dataset.target;
+                const targetSection = document.getElementById(targetId);
+                targetSection.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // 滚动监听导航激活状态
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section');
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navBlocks.forEach(block => {
+                block.classList.remove('active');
+                if (block.dataset.target === current) {
+                    block.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
